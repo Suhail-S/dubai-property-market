@@ -1,0 +1,5 @@
+# gluetun control server: the scraper may read the VPN status and nothing else.
+[[roles]]
+name = "scraper-status"
+routes = ["GET /v1/vpn/status"]
+auth = "none"

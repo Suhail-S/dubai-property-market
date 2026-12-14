@@ -1,0 +1,23 @@
+# Weekly Property Finder snapshot. Its own stack: no ports published, nothing shared with the other apps.
+#
+#   docker compose -f deploy/docker-compose.yml --env-file .env up --build \
+#       --abort-on-container-exit --exit-code-from scraper
+#
+# This file runs the scraper on the server's normal connection.
+# To send it through NordVPN instead, add the second file (see docker-compose.vpn.yml).
+name: pf-scraper
+
+services:
+  scraper:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: pf-scraper
+    container_name: pf-scraper
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      PF_PROGRESS_MINUTES: ${PF_PROGRESS_MINUTES:-30}
+    volumes:
+      - ${PF_DATA_DIR:-../data}:/data
+    stop_grace_period: 30s

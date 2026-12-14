@@ -1,0 +1,21 @@
+# The Telegram command listener (/stats, /last, /help). Always on, separate from the weekly run:
+#
+#   docker compose -f deploy/docker-compose.bot.yml --env-file .env up -d --build
+#
+# It only reads the data folder (mounted read-only) and answers one chat. It cannot touch a run.
+name: pf-bot
+
+services:
+  bot:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: pf-bot
+    container_name: pf-bot
+    entrypoint: ["python", "-m", "scraper.bot"]
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    volumes:
+      - ${PF_DATA_DIR:-../data}:/data:ro
+    restart: unless-stopped

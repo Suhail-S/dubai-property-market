@@ -1,0 +1,44 @@
+# Property Finder category pages to snapshot each week.
+# name: lowercase, hyphens. Buy or rent is read from the URL; the output file is <name>_<buy|rent>.parquet.
+# url: the plain category page, no query string (the scraper adds only ?page=N).
+# Left out because the site has no such listings (checked 14 Dec 2026): villas for sale in Downtown,
+# Business Bay, JLT and Arjan; villas for rent in Business Bay and JLT.
+areas:
+  # --- for sale: apartments
+  - {name: jvc-apartments,                url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-jumeirah-village-circle.html"}
+  - {name: dubai-marina-apartments,       url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-dubai-marina.html"}
+  - {name: downtown-apartments,           url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-downtown-dubai.html"}
+  - {name: business-bay-apartments,       url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-business-bay.html"}
+  - {name: dubai-hills-apartments,        url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-dubai-hills-estate.html"}
+  - {name: jlt-apartments,                url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-jumeirah-lake-towers.html"}
+  - {name: international-city-apartments, url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-international-city.html"}
+  - {name: arjan-apartments,              url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-arjan.html"}
+  - {name: dubai-south-apartments,        url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-dubai-south-dubai-world-central.html"}
+  - {name: palm-jumeirah-apartments,      url: "https://www.propertyfinder.ae/en/buy/dubai/apartments-for-sale-palm-jumeirah.html"}
+  # --- for sale: villas
+  - {name: jvc-villas,                    url: "https://www.propertyfinder.ae/en/buy/dubai/villas-for-sale-jumeirah-village-circle.html"}
+  - {name: dubai-marina-villas,           url: "https://www.propertyfinder.ae/en/buy/dubai/villas-for-sale-dubai-marina.html"}
+  - {name: dubai-hills-villas,            url: "https://www.propertyfinder.ae/en/buy/dubai/villas-for-sale-dubai-hills-estate.html"}
+  - {name: international-city-villas,     url: "https://www.propertyfinder.ae/en/buy/dubai/villas-for-sale-international-city.html"}
+  - {name: dubai-south-villas,            url: "https://www.propertyfinder.ae/en/buy/dubai/villas-for-sale-dubai-south-dubai-world-central.html"}
+  - {name: palm-jumeirah-villas,          url: "https://www.propertyfinder.ae/en/buy/dubai/villas-for-sale-palm-jumeirah.html"}
+  # --- for rent: apartments
+  - {name: jvc-apartments,                url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-jumeirah-village-circle.html"}
+  - {name: dubai-marina-apartments,       url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-marina.html"}
+  - {name: downtown-apartments,           url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-downtown-dubai.html"}
+  - {name: business-bay-apartments,       url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-business-bay.html"}
+  - {name: dubai-hills-apartments,        url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-hills-estate.html"}
+  - {name: jlt-apartments,                url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-jumeirah-lake-towers.html"}
+  - {name: international-city-apartments, url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-international-city.html"}
+  - {name: arjan-apartments,              url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-arjan.html"}
+  - {name: dubai-south-apartments,        url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-south-dubai-world-central.html"}
+  - {name: palm-jumeirah-apartments,      url: "https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-palm-jumeirah.html"}
+  # --- for rent: villas
+  - {name: jvc-villas,                    url: "https://www.propertyfinder.ae/en/rent/dubai/villas-for-rent-jumeirah-village-circle.html"}
+  - {name: dubai-marina-villas,           url: "https://www.propertyfinder.ae/en/rent/dubai/villas-for-rent-dubai-marina.html"}
+  - {name: downtown-villas,               url: "https://www.propertyfinder.ae/en/rent/dubai/villas-for-rent-downtown-dubai.html"}
+  - {name: dubai-hills-villas,            url: "https://www.propertyfinder.ae/en/rent/dubai/villas-for-rent-dubai-hills-estate.html"}
+  - {name: international-city-villas,     url: "https://www.propertyfinder.ae/en/rent/dubai/villas-for-rent-international-city.html"}
+  - {name: arjan-villas,                  url: "https://www.propertyfinder.ae/en/rent/dubai/villas-for-rent-arjan.html"}
+  - {name: dubai-south-villas,            url: "https://www.propertyfinder.ae/en/rent/dubai/villas-for-rent-dubai-south-dubai-world-central.html"}
+  - {name: palm-jumeirah-villas,          url: "https://www.propertyfinder.ae/en/rent/dubai/villas-for-rent-palm-jumeirah.html"}

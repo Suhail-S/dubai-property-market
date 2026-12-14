@@ -1,0 +1,4 @@
+httpx>=0.27
+pyarrow>=17
+PyYAML>=6
+tzdata

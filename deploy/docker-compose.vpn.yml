@@ -1,0 +1,41 @@
+# Optional: run the scraper through a small NordVPN container (gluetun).
+# Needs in .env: NORDVPN_SERVICE_USER, NORDVPN_SERVICE_PASSWORD (service credentials, not the account login).
+#
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.vpn.yml --env-file .env up --build \
+#       --abort-on-container-exit --exit-code-from scraper
+#
+# The scraper uses the VPN container's network, so every request leaves through the VPN
+# and nothing leaves at all while the VPN is down (gluetun's firewall). The scraper cannot
+# change the VPN: it only reads its status and waits while it reconnects.
+#
+# Status 14 Dec 2026: not in use. From the home server the tunnel connected but carried no traffic,
+# so the scheduled run uses the normal connection (docs/decisions.md, decision 10).
+services:
+  vpn:
+    image: qmcgaw/gluetun:v3
+    container_name: pf-vpn
+    cap_add: [NET_ADMIN]
+    devices: [/dev/net/tun:/dev/net/tun]
+    environment:
+      VPN_SERVICE_PROVIDER: nordvpn
+      VPN_TYPE: ${NORDVPN_VPN_TYPE:-openvpn}
+      OPENVPN_USER: ${NORDVPN_SERVICE_USER:-}
+      OPENVPN_PASSWORD: ${NORDVPN_SERVICE_PASSWORD:-}
+      OPENVPN_PROTOCOL: ${NORDVPN_OPENVPN_PROTOCOL:-udp}
+      OPENVPN_MSSFIX: ${NORDVPN_OPENVPN_MSSFIX:-0}
+      WIREGUARD_PRIVATE_KEY: ${NORDVPN_WIREGUARD_PRIVATE_KEY:-}
+      SERVER_COUNTRIES: ${NORDVPN_COUNTRY:-United Arab Emirates}
+      SERVER_HOSTNAMES: ${NORDVPN_HOSTNAME:-}        # set this to pin one fixed server
+      TZ: Asia/Dubai
+      HTTP_CONTROL_SERVER_ADDRESS: 127.0.0.1:8000    # status only, reachable only from the scraper
+    volumes:
+      - ./gluetun/auth.toml:/gluetun/auth/config.toml:ro
+
+  scraper:
+    network_mode: service:vpn
+    depends_on:
+      vpn:
+        condition: service_healthy
+    environment:
+      PF_VPN_STATUS_URL: http://127.0.0.1:8000/v1/vpn/status
+      PF_VPN_MAX_WAIT_S: "900"

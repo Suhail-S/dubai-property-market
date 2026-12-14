@@ -1,0 +1,16 @@
+[Unit]
+Description=Property Finder weekly snapshot (Dubai Property Market)
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=suhail
+WorkingDirectory=/mnt/combined/projects/dubai-property-market
+ExecStart=/usr/bin/docker compose -f deploy/docker-compose.yml --env-file .env up --build --abort-on-container-exit --exit-code-from scraper
+ExecStopPost=/usr/bin/docker compose -f deploy/docker-compose.yml --env-file .env down
+# a full run is several hours of polite paging; stop it if it has not finished in 20
+TimeoutStartSec=20h
+# exit code 2 = stopped early after 5 failures: already reported on Telegram
+SuccessExitStatus=2

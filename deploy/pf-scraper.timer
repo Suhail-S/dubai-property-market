@@ -1,0 +1,9 @@
+[Unit]
+Description=Property Finder snapshot, Sundays 02:00 Dubai time
+
+[Timer]
+OnCalendar=Sun *-*-* 02:00:00 Asia/Dubai
+Persistent=true
+
+[Install]
+WantedBy=timers.target
